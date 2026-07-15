@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Job Board &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="dash-head">
+  <div>
+    <span class="eyebrow">Driver</span>
+    <h2>Job board</h2>
+  </div>
+</div>
+
+<h3>My active jobs</h3>
+{% if my_jobs %}
+  {% for o in my_jobs %}
+  <div class="job-card">
+    <div>
+      <span class="mono">#{{ o.id }}</span> &mdash; {{ o.device_type }}
+      <div class="job-meta">
+        {% if o.status in ["PICKUP_ASSIGNED","PICKED_UP","AT_STORE","IN_REPAIR"] %}
+          Pickup leg: {{ o.address }} &rarr; <span class="mono">{{ o.store.name }}</span>
+        {% else %}
+          Return leg: <span class="mono">{{ o.store.name }}</span> &rarr; {{ o.address }}
+        {% endif %}
+      </div>
+      <div class="job-meta">Status: <span class="badge">{{ o.status_label }}</span></div>
+    </div>
+    {% if o.status == 'AT_STORE' %}
+      <form method="POST" action="{{ url_for('driver_start_repair', order_id=o.id) }}">
+        <button type="submit" class="btn btn-dark btn-sm">Mark repair started</button>
+      </form>
+    {% elif o.status == 'IN_REPAIR' %}
+      <form method="POST" action="{{ url_for('driver_complete_repair', order_id=o.id) }}">
+        <button type="submit" class="btn btn-primary btn-sm">Mark repair complete</button>
+      </form>
+    {% else %}
+      <form method="POST" action="{{ url_for('driver_advance', order_id=o.id) }}">
+        <button type="submit" class="btn btn-dark btn-sm">
+          {{ {"PICKUP_ASSIGNED":"Confirm picked up","PICKED_UP":"Confirm dropped at store","DELIVERY_ASSIGNED":"Confirm picked up from store","OUT_FOR_DELIVERY":"Confirm delivered"}[o.status] }}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">No active jobs. Claim one below to get started.</div>
+{% endif %}
+
+<h3 style="margin-top:36px;">Available pickup jobs</h3>
+{% if pickup_jobs %}
+  {% for o in pickup_jobs %}
+  <div class="job-card">
+    <div>
+      <span class="mono">#{{ o.id }}</span> &mdash; {{ o.device_type }}
+      <div class="job-meta">{{ o.address }} &rarr; <span class="mono">{{ o.store.name }}</span></div>
+    </div>
+    <form method="POST" action="{{ url_for('claim_pickup', order_id=o.id) }}">
+      <button type="submit" class="btn btn-primary btn-sm">Claim pickup</button>
+    </form>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">No pickup jobs waiting right now.</div>
+{% endif %}
+
+<h3 style="margin-top:36px;">Available return-delivery jobs</h3>
+{% if delivery_jobs %}
+  {% for o in delivery_jobs %}
+  <div class="job-card">
+    <div>
+      <span class="mono">#{{ o.id }}</span> &mdash; {{ o.device_type }}
+      <div class="job-meta"><span class="mono">{{ o.store.name }}</span> &rarr; {{ o.address }}</div>
+    </div>
+    <form method="POST" action="{{ url_for('claim_delivery', order_id=o.id) }}">
+      <button type="submit" class="btn btn-primary btn-sm">Claim delivery</button>
+    </form>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">No return-delivery jobs waiting right now.</div>
+{% endif %}
+
+{% endblock %}

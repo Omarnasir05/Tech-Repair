@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} &mdash; FixRoute{% endblock %}
+{% block content %}
+
+<div class="dash-head">
+  <div>
+    <span class="eyebrow mono">Order #{{ order.id }}</span>
+    <h2>{{ order.device_type }} repair</h2>
+  </div>
+  {% if order.payment_status != 'paid' %}
+    <a href="{{ url_for('pay_order', order_id=order.id) }}" class="btn btn-primary">Pay ${{ "%.2f"|format(order.amount) }}</a>
+  {% endif %}
+</div>
+
+<div class="ticket" style="margin-bottom:36px;">
+  <div class="ticket-head">
+    <span class="ticket-id">ORDER&nbsp;#{{ "%04d"|format(order.id) }}</span>
+    <span class="ticket-status">{{ order.status_label }}</span>
+  </div>
+  <h3 style="margin-bottom:2px;">{{ order.device_type }} &mdash; {{ order.issue_description }}</h3>
+  <p style="font-size:.85rem;margin-bottom:20px;">{{ order.address }} &harr; {{ order.store.name }}</p>
+
+  <div class="route-tracker">
+    {% for name in stage_names %}
+      <div class="route-step {% if loop.index0 < order.stage %}done{% elif loop.index0 == order.stage %}active{% endif %}">
+        <div class="route-line"></div>
+        <div class="route-dot"></div>
+        <div class="route-label">{{ name }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <h3>Details</h3>
+    <div class="card">
+      <div class="summary-line"><span>Device</span><span>{{ order.device_type }}</span></div>
+      <div class="summary-line"><span>Issue</span><span>{{ order.issue_description }}</span></div>
+      <div class="summary-line"><span>Pickup &amp; return address</span><span>{{ order.address }}</span></div>
+      <div class="summary-line"><span>Repair store</span><span>{{ order.store.name }}</span></div>
+      <div class="summary-line"><span>Store address</span><span>{{ order.store.address }}</span></div>
+      <div class="summary-line"><span>Pickup driver</span><span>{{ order.pickup_driver.name if order.pickup_driver else "Not yet assigned" }}</span></div>
+      <div class="summary-line"><span>Return driver</span><span>{{ order.delivery_driver.name if order.delivery_driver else "Not yet assigned" }}</span></div>
+    </div>
+  </div>
+  <div>
+    <h3>Payment</h3>
+    <div class="card">
+      <div class="summary-line"><span>Amount</span><span>${{ "%.2f"|format(order.amount) }}</span></div>
+      <div class="summary-line">
+        <span>Status</span>
+        <span>
+          {% if order.payment_status == 'paid' %}<span class="badge badge-paid">Paid{% if order.card_last4 %} &middot; &bull;&bull;&bull;&bull;{{ order.card_last4 }}{% endif %}</span>
+          {% else %}<span class="badge badge-unpaid">Unpaid</span>{% endif %}
+        </span>
+      </div>
+      <div class="summary-line"><span>Placed</span><span>{{ order.created_at.strftime('%b %d, %Y %H:%M') }}</span></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

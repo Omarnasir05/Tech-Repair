@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Payment &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="form-card">
+  <span class="eyebrow">Simulated checkout</span>
+  <h2>Pay for order #{{ order.id }}</h2>
+
+  <div class="summary-line"><span>{{ order.device_type }} repair</span><span>${{ "%.2f"|format(order.amount) }}</span></div>
+  <div class="summary-line"><span>Pickup &amp; delivery</span><span>Included</span></div>
+  <div class="summary-line"><span>Total due</span><span>${{ "%.2f"|format(order.amount) }}</span></div>
+
+  <form method="POST" style="margin-top:20px;">
+    <label for="card_number">Card number</label>
+    <input type="text" id="card_number" name="card_number" placeholder="4242 4242 4242 4242" required>
+    <div class="form-row">
+      <div>
+        <label for="expiry">Expiry</label>
+        <input type="text" id="expiry" name="expiry" placeholder="MM/YY">
+      </div>
+      <div>
+        <label for="cvc">CVC</label>
+        <input type="text" id="cvc" name="cvc" placeholder="123">
+      </div>
+    </div>
+    <p class="help-text">This is a simulated payment form for demo purposes &mdash; no real card processing occurs and no funds are moved.</p>
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:18px;">Pay ${{ "%.2f"|format(order.amount) }}</button>
+  </form>
+</div>
+{% endblock %}

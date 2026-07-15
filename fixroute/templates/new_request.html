@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}New repair request &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="form-card form-wide">
+  <span class="eyebrow">New request</span>
+  <h2>What needs fixing?</h2>
+  <form method="POST">
+    <label for="device_type">Device type</label>
+    <select id="device_type" name="device_type">
+      {% for device, price in device_prices.items() %}
+        <option value="{{ device }}">{{ device }} &mdash; ${{ "%.2f"|format(price) }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="issue_description">Describe the issue</label>
+    <textarea id="issue_description" name="issue_description" placeholder="e.g. Cracked screen, won't power on, battery drains fast..." required></textarea>
+
+    <label for="address">Pickup &amp; return address</label>
+    <input type="text" id="address" name="address" placeholder="123 Main St, Euless, TX" required>
+    <p class="help-text">This is where the driver picks up the device, and where it's delivered once repaired.</p>
+
+    <div class="form-row">
+      <div>
+        <label for="lat">Latitude</label>
+        <input type="number" step="any" id="lat" name="lat" value="32.8371">
+      </div>
+      <div>
+        <label for="lng">Longitude</label>
+        <input type="number" step="any" id="lng" name="lng" value="-97.0819">
+      </div>
+    </div>
+    <p class="help-text">Demo coordinates default to Euless, TX &mdash; used to route you to the nearest store.</p>
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Continue to payment</button>
+  </form>
+</div>
+{% endblock %}

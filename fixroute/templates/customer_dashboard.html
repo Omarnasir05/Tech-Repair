@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Repairs &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="dash-head">
+  <div>
+    <span class="eyebrow">Your account</span>
+    <h2>My repairs</h2>
+  </div>
+  <a href="{{ url_for('new_order') }}" class="btn btn-primary">New Request</a>
+</div>
+
+{% if orders %}
+<table>
+  <thead>
+    <tr><th>Order</th><th>Device</th><th>Store</th><th>Status</th><th>Payment</th><th>Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr class="order-row-link" onclick="window.location='{{ url_for('order_detail', order_id=o.id) }}'">
+      <td class="mono">#{{ o.id }}</td>
+      <td>{{ o.device_type }}</td>
+      <td>{{ o.store.name }}</td>
+      <td><span class="badge">{{ o.status_label }}</span></td>
+      <td>
+        {% if o.payment_status == 'paid' %}<span class="badge badge-paid">Paid</span>
+        {% else %}<span class="badge badge-unpaid">Unpaid</span>{% endif %}
+      </td>
+      <td>${{ "%.2f"|format(o.amount) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">No repair requests yet. Start one with "New Request" above.</div>
+{% endif %}
+{% endblock %}

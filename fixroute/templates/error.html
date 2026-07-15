@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="form-card" style="text-align:center;">
+  <span class="eyebrow">Error {{ code }}</span>
+  <h2>{{ message }}</h2>
+  <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top:16px;">Back home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="form-card">
+  <span class="eyebrow">Welcome back</span>
+  <h2>Sign in</h2>
+  <form method="POST">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required autofocus>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Sign in</button>
+  </form>
+  <p style="margin-top:18px;font-size:.88rem;">New here? <a href="{{ url_for('register') }}" style="color:var(--orange);font-weight:600;">Create an account</a></p>
+  <div class="card" style="margin-top:22px;background:var(--paper-2);border:none;">
+    <p style="margin:0;font-size:.8rem;"><strong>Demo logins</strong><br>
+    Admin &mdash; admin@fixroute.demo / admin123<br>
+    Driver &mdash; driver@fixroute.demo / driver123</p>
+  </div>
+</div>
+{% endblock %}

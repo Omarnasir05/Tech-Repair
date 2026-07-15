@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}FixRoute &mdash; We pick up, we fix, we bring it home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Door-to-door device repair</span>
+    <h1>We pick it up.<br>We fix it.<br>We bring it home.</h1>
+    <p style="font-size:1.1rem;max-width:440px;">
+      Book a repair, and a driver collects your device, routes it to the nearest FixRoute
+      store, and returns it to your door once it's fixed. You never leave the couch.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Book a Repair</a>
+      <a href="#how" class="btn btn-outline">See how it works</a>
+    </div>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-id">ORDER&nbsp;#0148</span>
+      <span class="ticket-status">IN TRANSIT</span>
+    </div>
+    <h3 style="margin-bottom:2px;">Laptop &mdash; screen replacement</h3>
+    <p style="font-size:.85rem;margin-bottom:20px;">Euless, TX &rarr; FixRoute Euless Hub</p>
+
+    <div class="route-tracker">
+      {% set demo_stage = 2 %}
+      {% for name in ["Requested","Picked up","At store","Repaired","Returning","Delivered"] %}
+        <div class="route-step {% if loop.index0 < demo_stage %}done{% elif loop.index0 == demo_stage %}active{% endif %}">
+          <div class="route-line"></div>
+          <div class="route-dot"></div>
+          <div class="route-label">{{ name }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="help-text" style="margin-top:10px;">Live example &mdash; every order gets a tracker like this.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-head">
+    <span class="eyebrow">The route</span>
+    <h2>One request, five stops, zero trips to the store</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card step-card">
+      <span class="step-num">01</span>
+      <h3>Book &amp; pay</h3>
+      <p>Tell us the device and the issue. We calculate your nearest FixRoute store automatically and you pay up front.</p>
+    </div>
+    <div class="card step-card">
+      <span class="step-num">02</span>
+      <h3>Driver pickup</h3>
+      <p>A driver claims your job, collects the device from your address, and drops it at the store.</p>
+    </div>
+    <div class="card step-card">
+      <span class="step-num">03</span>
+      <h3>Repair</h3>
+      <p>Our technicians run the repair. You'll see the status flip from "at store" to "in repair" in real time.</p>
+    </div>
+    <div class="card step-card">
+      <span class="step-num">04</span>
+      <h3>Return trip</h3>
+      <p>Once it's fixed, a driver picks it back up from the store and starts the trip back to you.</p>
+    </div>
+    <div class="card step-card">
+      <span class="step-num">05</span>
+      <h3>Delivered home</h3>
+      <p>Your device is dropped off at your residence &mdash; no return visit to a store required.</p>
+    </div>
+    <div class="card step-card" style="background:var(--navy);color:#fff;">
+      <span class="step-num" style="color:rgba(255,255,255,.25);">06</span>
+      <h3 style="color:#fff;">Track it all</h3>
+      <p style="color:rgba(255,255,255,.75);">Every order has a live tracker so you always know exactly where your device is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Coverage</span>
+    <h2>Repair stores in the network</h2>
+  </div>
+  <div class="grid-2">
+    {% for s in stores %}
+      <div class="card store-card">
+        <h3>{{ s.name }}</h3>
+        <span class="addr">{{ s.address }}</span>
+        <span class="addr mono">{{ s.phone }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Pricing</span>
+    <h2>Flat-rate repair, all pickup &amp; delivery included</h2>
+  </div>
+  <div class="grid-3">
+    {% for device, price in device_prices.items() %}
+      <div class="card">
+        <h3 style="margin-bottom:2px;">{{ device }}</h3>
+        <span class="mono" style="color:var(--orange);font-size:1.2rem;font-weight:700;">${{ "%.2f"|format(price) }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

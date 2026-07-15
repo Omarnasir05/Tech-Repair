@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign up &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="form-card">
+  <span class="eyebrow">Create account</span>
+  <h2>Join FixRoute</h2>
+  <form method="POST">
+    <label>I am a&hellip;</label>
+    <div class="radio-row">
+      <div class="radio-option">
+        <input type="radio" name="role" id="role-customer" value="customer" checked>
+        <label for="role-customer">Customer</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="role" id="role-driver" value="driver">
+        <label for="role-driver">Driver</label>
+      </div>
+    </div>
+
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" placeholder="(817) 555-0100">
+
+    <label for="address">Home / base address</label>
+    <input type="text" id="address" name="address" placeholder="123 Main St, Euless, TX">
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Create account</button>
+  </form>
+  <p style="margin-top:18px;font-size:.88rem;">Already have an account? <a href="{{ url_for('login') }}" style="color:var(--orange);font-weight:600;">Sign in</a></p>
+</div>
+{% endblock %}

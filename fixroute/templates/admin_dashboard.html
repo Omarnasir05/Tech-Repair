@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Operations &mdash; FixRoute{% endblock %}
+{% block content %}
+<div class="dash-head">
+  <div>
+    <span class="eyebrow">Admin</span>
+    <h2>Operations</h2>
+  </div>
+  <a href="{{ url_for('admin_stores') }}" class="btn btn-outline">Manage stores</a>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><div class="num">{{ stats.total }}</div><div class="lbl">Total orders</div></div>
+  <div class="stat"><div class="num">{{ stats.in_progress }}</div><div class="lbl">In progress</div></div>
+  <div class="stat"><div class="num">{{ stats.delivered }}</div><div class="lbl">Delivered</div></div>
+  <div class="stat"><div class="num">${{ "%.0f"|format(stats.revenue) }}</div><div class="lbl">Revenue collected</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Order</th><th>Customer</th><th>Device</th><th>Store</th><th>Status</th><th>Payment</th><th>Driver</th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td class="mono"><a href="{{ url_for('order_detail', order_id=o.id) }}">#{{ o.id }}</a></td>
+      <td>{{ o.customer.name }}</td>
+      <td>{{ o.device_type }}</td>
+      <td>{{ o.store.name }}</td>
+      <td><span class="badge">{{ o.status_label }}</span></td>
+      <td>
+        {% if o.payment_status == 'paid' %}<span class="badge badge-paid">Paid</span>
+        {% else %}<span class="badge badge-unpaid">Unpaid</span>{% endif %}
+      </td>
+      <td>
+        <span class="help-text">
+          {% if o.pickup_driver %}Managed by {{ o.pickup_driver.name }}{% else %}&mdash;{% endif %}
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
