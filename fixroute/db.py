@@ -60,7 +60,7 @@ def haversine_miles(lat1, lng1, lat2, lng2):
     return 2 * r * math.asin(math.sqrt(a))
 
 
-# ------------------------------------------------------------- connection --
+# connection 
 
 def get_db():
     if "db" not in g:
@@ -154,7 +154,7 @@ def _seed_data(db):
     db.commit()
 
 
-# ------------------------------------------------------------------ users --
+#  users 
 
 def create_user(name, email, password_hash, role, phone, address):
     db = get_db()
@@ -176,7 +176,7 @@ def get_user_by_id(user_id):
     return db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
 
 
-# ----------------------------------------------------------------- stores --
+#  stores 
 
 def get_all_stores():
     db = get_db()
@@ -204,7 +204,7 @@ def create_store(name, address, phone, lat, lng):
     db.commit()
 
 
-# ----------------------------------------------------------------- orders --
+#  orders 
 
 def _order_view(row):
     """Wrap a raw orders row with joined customer/store/driver info and

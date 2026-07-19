@@ -201,7 +201,7 @@ def pay_order(order_id):
     return render_template("payment.html", order=order)
 
 
-# ---------------------------------------------------------------- driver --
+#  driver
 
 @app.route("/driver")
 @login_required
@@ -307,7 +307,7 @@ def driver_complete_repair(order_id):
     return redirect(url_for("driver_dashboard"))
 
 
-# ----------------------------------------------------------------- admin --
+#  admin
 
 @app.route("/admin")
 @login_required
@@ -347,7 +347,7 @@ def admin_stores():
     return render_template("admin_stores.html", stores=db.get_all_stores())
 
 
-# --------------------------------------------------------------- errors --
+#  errors
 
 @app.errorhandler(403)
 def forbidden(e):
@@ -359,7 +359,7 @@ def not_found(e):
     return render_template("error.html", code=404, message="That page doesn't exist."), 404
 
 
-# -------------------------------------------------------------- bootstrap --
+#  bootstrap 
 
 db.init_db(app)
 
